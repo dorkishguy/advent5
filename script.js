@@ -1,6 +1,7 @@
-// 1. grab the glass from the page
+// 1. grab the glass, the objects and the stage from the page
 const glass = document.querySelector(".magnifying-glass");
 const candies = document.querySelectorAll(".object");
+const stage = document.querySelector(".stage");
 
 // 2. remember where the glass is (x and y)
 let x = 0;
@@ -26,17 +27,16 @@ document.onkeydown = function (event) {
     // d. move: put the glass at the new position
     glass.style.left = x - 10 + "px";
     glass.style.top = y - 10 + "px";
-    document.querySelector("#website").classList.add("big")
-    document.querySelector("#website").classList.remove("big")
-    if (x === website.offsetLeft && y === website.offsetTop) {
-    website.classList.add("big");
+
+    // e. check: is the glass on an object? zoom it and open its drawer
+    stage.className = "stage";
+
+    for (const candy of candies) {
+        if (x === candy.offsetLeft && y === candy.offsetTop) {
+            candy.classList.add("big");
+            stage.classList.add("open-" + candy.id);
+        } else {
+            candy.classList.remove("big");
+        }
     }
-    // e. check
-for (const candy of candies) {
-    if (x === candy.offsetLeft && y === candy.offsetTop) {
-        candy.classList.add("big");
-    } else {
-        candy.classList.remove("big");
-    }
-}
 };
